@@ -55,13 +55,14 @@ Desenvolvo sistemas e aplico soluções de Inteligência Artificial para resolve
 * **Resultado:** F1 de detecção de **0,713** contra 0,108 da linha de base clássica (PDI por cor e forma), encontrando **229 de 263 placas** no teste (mAP50 de 0,736).
 * **Pronto para uso:** modelo exportado para ONNX com saída idêntica ao PyTorch, script de inferência para imagem, pasta ou vídeo e classe `DetectorPlacas` reutilizável. Roda em CPU; em GPU T4, passa de 30 imagens por segundo.
 
-#### 👁️ The Eye — Monitoramento de Notícias de Goiás com IA *(repositório privado da equipe)*
-*Projeto Integrador de Ciência de Dados e IA da PUC Goiás (2026/2), feito em parceria com a TV Anhanguera: um sistema que coleta automaticamente os portais de notícia de Goiás, classifica as matérias por tema e abrangência e indica à redação quais assuntos estão em ascensão, para antecipar pautas dos telejornais.*
-* **Tecnologias:** Python, PostgreSQL, Requests, Feedparser (RSS/Atom), Trafilatura, spaCy (PLN), Pandas, Pytrends (Google Trends), Nominatim (OpenStreetMap), API do Atlas da Notícia, Streamlit.
+#### 👁️ The Eye — Monitoramento de Notícias de Goiás em Tempo Real *(repositório privado da equipe)*
+*Projeto da primeira turma de Ciência de Dados e IA da PUC Goiás em parceria com a TV Anhanguera: monitora continuamente os portais de notícia de Goiás (a partir do [Atlas da Notícia](https://atlas.jor.br/)), coleta matérias no ritmo de cada veículo (até a cada 15 min) e exibe em uma aplicação web aberta o que está em evidência nas cidades do estado — encurtando o tempo entre o fato e a redação.*
+* **Tecnologias:** Python, PostgreSQL, Requests, Feedparser (RSS/Atom), Trafilatura, spaCy (PLN), Pandas, Nominatim (OpenStreetMap), API do Atlas da Notícia.
 * **Meu papel:**
-  * Criação e gerenciamento do banco de dados **PostgreSQL** que sustenta o pipeline e as séries históricas.
-  * Desenvolvimento do módulo **"Em Alta"** (análise dos temas mais falados pelos veículos, com acompanhamento histórico) e do agrupamento de **Histórias** (notícias de um mesmo tema reunidas com sinais de alerta conforme a velocidade de repercussão em vários veículos, também com análise histórica).
-  * Análise de escopo e aderência das fontes de dados, desenho da arquitetura de coleta e documentação técnica.
+  * **Banco de dados PostgreSQL:** modelagem, criação e gerenciamento da base que sustenta a coleta contínua, as histórias agrupadas e as séries históricas (comparativos semanais por tema, entidade, cidade e veículo).
+  * **Módulo "Em Alta":** detecção horária de assuntos em pico — destaca entidades citadas por **5+ veículos em 24h** com volume **≥ 3× acima da média da semana anterior** (normalizada pelo volume diário para evitar viés de fim de semana), filtrando cópias de agência e menções desconexas.
+  * **Módulo "Histórias" e Alertas:** agrupamento de notícias sobre o mesmo fato entre veículos diferentes, com disparo automático de alerta quando **3+ veículos publicam em até 4h**, além de análise histórica.
+  * **Arquitetura e documentação:** análise de aderência das fontes de dados, desenho do pipeline de coleta e documentação técnica.
 
 #### 🚀 Velo — Planejador Financeiro com IA *(repositório privado — demo sob pedido)*
 *Aplicação de controle financeiro que integra LLMs para categorizar gastos automaticamente e gerar estratégias de orçamento personalizadas.*
