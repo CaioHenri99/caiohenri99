@@ -49,8 +49,7 @@
 
     <!-- Masthead -->
     <rect x="48" y="40" width="6" height="6" class="acc"/>
-    <text x="64" y="47" class="mono meta">PERFIL PROFISSIONAL — 2026</text>
-    <text x="1152" y="47" text-anchor="end" class="mono meta">GOIÂNIA, BR · 16°40′S 49°15′W</text>
+    <text x="64" y="47" class="mono meta">PERFIL PROFISSIONAL</text>
 
     <!-- Identity -->
     <text x="46" y="154" class="sans name"><tspan fill="#EDEEEF">Caio</tspan><tspan fill="#6A717C"> Henrique</tspan></text>
