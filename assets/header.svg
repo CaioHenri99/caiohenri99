@@ -1,305 +1,215 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="Caio Henrique — Ciência de Dados e Inteligência Artificial">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320" role="img" aria-label="Caio Henrique — Cientista de Dados e Inteligência Artificial">
   <defs>
-    <!-- Background Gradient -->
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#060B16"/>
-      <stop offset="50%" stop-color="#0B172A"/>
-      <stop offset="100%" stop-color="#0D223D"/>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0D1015"/>
+      <stop offset="1" stop-color="#090B0E"/>
     </linearGradient>
-
-    <!-- Ambient Glows -->
-    <radialGradient id="glowLeft" cx="18%" cy="45%" r="38%">
-      <stop offset="0%" stop-color="#0077B5" stop-opacity="0.32"/>
-      <stop offset="100%" stop-color="#0077B5" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowRight" cx="82%" cy="55%" r="38%">
-      <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.26"/>
-      <stop offset="100%" stop-color="#00D4FF" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowCenter" cx="50%" cy="50%" r="34%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
-    </radialGradient>
-
-    <!-- Typography & Accent Gradients -->
-    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FFFFFF"/>
-      <stop offset="55%" stop-color="#E0F2FE"/>
-      <stop offset="100%" stop-color="#7DD3FC"/>
-    </linearGradient>
-
-    <linearGradient id="barGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0077B5"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#818CF8"/>
-    </linearGradient>
-
-    <linearGradient id="signalGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0EA5E9"/>
-      <stop offset="50%" stop-color="#38BDF8"/>
-      <stop offset="100%" stop-color="#A5F3FC"/>
-    </linearGradient>
-
-    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-      <stop offset="50%" stop-color="#1E3A5F" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#818CF8" stop-opacity="0.45"/>
-    </linearGradient>
-
-    <!-- Subtle Dot Grid -->
-    <pattern id="dotGrid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <circle cx="14" cy="14" r="1" fill="#38BDF8" opacity="0.14"/>
-    </pattern>
-
-    <!-- Soft Glow Filter -->
-    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="3.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-
-    <clipPath id="rounded">
-      <rect x="0" y="0" width="1200" height="280" rx="16" ry="16"/>
-    </clipPath>
+    <clipPath id="card"><rect width="1200" height="320" rx="12"/></clipPath>
   </defs>
-
   <style>
-    .bg-glow {
-      animation: breathe 7s ease-in-out infinite;
-    }
-    .bg-glow-alt {
-      animation: breathe 8.5s ease-in-out infinite reverse;
-    }
-    .edge-base {
-      stroke: #1E3A5F;
-      stroke-width: 1.25;
-      opacity: 0.55;
-      fill: none;
-    }
-    .signal-1 {
-      stroke: url(#signalGrad);
-      stroke-width: 2;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 24 220;
-      animation: flow 3.8s linear infinite;
-    }
-    .signal-2 {
-      stroke: url(#signalGrad);
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 18 240;
-      animation: flow 4.6s linear infinite;
-      animation-delay: -1.4s;
-    }
-    .signal-3 {
-      stroke: #818CF8;
-      stroke-width: 1.8;
-      stroke-linecap: round;
-      fill: none;
-      stroke-dasharray: 20 260;
-      animation: flowReverse 5.2s linear infinite;
-      animation-delay: -2.2s;
-    }
-    .node-core {
-      fill: #38BDF8;
-    }
-    .node-core-alt {
-      fill: #818CF8;
-    }
-    .node-halo {
-      fill: none;
-      stroke: #38BDF8;
-      stroke-width: 1.5;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulse 3.2s ease-out infinite;
-    }
-    .node-halo-alt {
-      fill: none;
-      stroke: #818CF8;
-      stroke-width: 1.5;
-      transform-box: fill-box;
-      transform-origin: center;
-      animation: pulse 3.8s ease-out infinite;
-    }
-    .d1 { animation-delay: 0s; }
-    .d2 { animation-delay: 0.8s; }
-    .d3 { animation-delay: 1.6s; }
-    .d4 { animation-delay: 2.3s; }
-
-    .status-dot {
-      animation: blink 2.2s ease-in-out infinite;
-    }
-    .accent-bar {
-      animation: barPulse 4s ease-in-out infinite;
-    }
-    .title-text {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      font-size: 60px;
-      font-weight: 800;
-      letter-spacing: -0.8px;
-      fill: url(#titleGrad);
-    }
-    .eyebrow-text {
-      font-family: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
-      font-size: 12.5px;
-      font-weight: 600;
-      letter-spacing: 2.2px;
-      fill: #7DD3FC;
-    }
-    .subtitle-text {
-      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
-      font-size: 17px;
-      font-weight: 500;
-      letter-spacing: 0.4px;
-      fill: #CBD5E1;
-    }
-    .sub-sep {
-      fill: #38BDF8;
-    }
-
-    @keyframes breathe {
-      0%, 100% { opacity: 0.75; }
-      50% { opacity: 1; }
-    }
-    @keyframes flow {
-      0% { stroke-dashoffset: 244; }
-      100% { stroke-dashoffset: 0; }
-    }
-    @keyframes flowReverse {
-      0% { stroke-dashoffset: 0; }
-      100% { stroke-dashoffset: 280; }
-    }
-    @keyframes pulse {
-      0% { transform: scale(1); opacity: 0.75; }
-      100% { transform: scale(2.6); opacity: 0; }
-    }
-    @keyframes blink {
-      0%, 100% { opacity: 1; }
-      50% { opacity: 0.35; }
-    }
-    @keyframes barPulse {
-      0%, 100% { opacity: 0.85; }
-      50% { opacity: 1; }
+    .sans { font-family: "Inter", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .mono { font-family: "JetBrains Mono", "SF Mono", "Cascadia Mono", Consolas, "Liberation Mono", monospace; }
+    .meta { font-size: 10.5px; letter-spacing: 1.6px; fill: #5F6672; }
+    .name { font-size: 58px; font-weight: 600; letter-spacing: -1.6px; }
+    .role { font-size: 17px; font-weight: 400; letter-spacing: 0.1px; fill: #A4AAB3; }
+    .tags { font-size: 11px; letter-spacing: 1.8px; fill: #7A818C; }
+    .acc  { fill: #4C9AFF; }
+    .lbl  { font-size: 9.5px; letter-spacing: 1.4px; fill: #4E5560; }
+    .hair { stroke: #FFFFFF; stroke-opacity: 0.09; stroke-width: 1; }
+    .edge { stroke: #FFFFFF; stroke-opacity: 0.085; stroke-width: 0.75; }
+    .node { fill: #0B0D11; stroke: #3B414B; stroke-width: 1; }
+    .e-on { stroke: #4C9AFF; stroke-width: 1.1; stroke-linecap: round; fill: none;
+            stroke-dasharray: 1; animation: draw 7s cubic-bezier(.65,0,.35,1) infinite both; }
+    .n-on { fill: #4C9AFF; animation: fire 7s ease-out infinite both; }
+    .n-ring { fill: none; stroke: #4C9AFF; stroke-width: 1; transform-box: fill-box; transform-origin: center;
+              animation: ring 7s ease-out infinite both; }
+    .readout { font-size: 10px; letter-spacing: 0.6px; fill: #4C9AFF; animation: fire 7s ease-out infinite both; }
+    @keyframes draw { 0% { stroke-dashoffset: 1; opacity: .85; } 9% { stroke-dashoffset: 0; opacity: .85; }
+                      48% { stroke-dashoffset: 0; opacity: .85; } 62%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+    @keyframes fire { 0% { opacity: 0; } 4% { opacity: 1; } 50% { opacity: 1; } 64%, 100% { opacity: 0; } }
+    @keyframes ring { 0% { opacity: .55; transform: scale(1); } 14%, 100% { opacity: 0; transform: scale(2.4); } }
+    @media (prefers-reduced-motion: reduce) {
+      .e-on, .n-on, .readout { animation: none; opacity: .85; stroke-dashoffset: 0; }
+      .n-ring { animation: none; opacity: 0; }
     }
   </style>
 
-  <g clip-path="url(#rounded)">
-    <!-- Base Background -->
-    <rect width="1200" height="280" fill="url(#bgGrad)"/>
-    <rect width="1200" height="280" fill="url(#dotGrid)"/>
+  <g clip-path="url(#card)">
+    <rect width="1200" height="320" fill="url(#bg)"/>
 
-    <!-- Ambient Breathing Glows -->
-    <rect width="1200" height="280" fill="url(#glowLeft)" class="bg-glow"/>
-    <rect width="1200" height="280" fill="url(#glowRight)" class="bg-glow-alt"/>
-    <rect width="1200" height="280" fill="url(#glowCenter)"/>
+    <!-- Structure: hairlines, registration marks, ruler -->
+    <line x1="48" y1="64" x2="1152" y2="64" class="hair"/>
+    <line x1="48" y1="272" x2="1152" y2="272" class="hair"/>
+    <line x1="640" y1="88" x2="640" y2="248" class="hair"/>
+    <path d="M19 64h10M24 59v10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M1171 64h10M1176 59v10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M19 272h10M24 267v10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M1171 272h10M1176 267v10" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1"/>
+    <path d="M48 272v6M72 272v3M96 272v3M120 272v3M144 272v6M168 272v3M192 272v3M216 272v3M240 272v6M264 272v3M288 272v3M312 272v3M336 272v6M360 272v3M384 272v3M408 272v3M432 272v6M456 272v3M480 272v3M504 272v3M528 272v6M552 272v3M576 272v3M600 272v3M624 272v6M648 272v3M672 272v3M696 272v3M720 272v6M744 272v3M768 272v3M792 272v3M816 272v6M840 272v3M864 272v3M888 272v3M912 272v6M936 272v3M960 272v3M984 272v3M1008 272v6M1032 272v3M1056 272v3M1080 272v3M1104 272v6M1128 272v3M1152 272v3" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1"/>
 
-    <!-- LEFT NEURAL NETWORK -->
-    <g id="neural-left">
-      <!-- Static Connections -->
-      <line x1="65" y1="62" x2="175" y2="95" class="edge-base"/>
-      <line x1="65" y1="62" x2="165" y2="175" class="edge-base"/>
-      <line x1="55" y1="150" x2="175" y2="95" class="edge-base"/>
-      <line x1="55" y1="150" x2="165" y2="175" class="edge-base"/>
-      <line x1="55" y1="150" x2="195" y2="235" class="edge-base"/>
-      <line x1="88" y1="230" x2="165" y2="175" class="edge-base"/>
-      <line x1="88" y1="230" x2="195" y2="235" class="edge-base"/>
+    <!-- Masthead -->
+    <rect x="48" y="40" width="6" height="6" class="acc"/>
+    <text x="64" y="47" class="mono meta">PERFIL PROFISSIONAL — 2026</text>
+    <text x="1152" y="47" text-anchor="end" class="mono meta">GOIÂNIA, BR · 16°40′S 49°15′W</text>
 
-      <line x1="175" y1="95" x2="295" y2="70" class="edge-base"/>
-      <line x1="175" y1="95" x2="285" y2="145" class="edge-base"/>
-      <line x1="165" y1="175" x2="285" y2="145" class="edge-base"/>
-      <line x1="165" y1="175" x2="305" y2="215" class="edge-base"/>
-      <line x1="195" y1="235" x2="305" y2="215" class="edge-base"/>
+    <!-- Identity -->
+    <text x="46" y="154" class="sans name"><tspan fill="#EDEEEF">Caio</tspan><tspan fill="#6A717C"> Henrique</tspan></text>
+    <text x="48" y="192" class="sans role">Cientista de Dados &amp; Inteligência Artificial</text>
+    <text x="48" y="228" class="mono tags">VISÃO COMPUTACIONAL <tspan class="acc">/</tspan> IA GENERATIVA <tspan class="acc">/</tspan> AUTOMAÇÃO</text>
 
-      <!-- Animated Signal Pulses -->
-      <path d="M 65 62 L 175 95 L 285 145" class="signal-1" filter="url(#softGlow)"/>
-      <path d="M 55 150 L 165 175 L 305 215" class="signal-2" filter="url(#softGlow)"/>
-      <path d="M 88 230 L 165 175 L 285 145" class="signal-3"/>
-      <path d="M 55 150 L 175 95 L 295 70" class="signal-2"/>
-
-      <!-- Nodes & Pulsing Halos -->
-      <circle cx="65" cy="62" r="4" class="node-core"/>
-      <circle cx="55" cy="150" r="4.5" class="node-core"/>
-      <circle cx="55" cy="150" r="4.5" class="node-halo d1"/>
-      <circle cx="88" cy="230" r="3.5" class="node-core-alt"/>
-
-      <circle cx="175" cy="95" r="5" class="node-core" filter="url(#softGlow)"/>
-      <circle cx="175" cy="95" r="5" class="node-halo d2"/>
-      <circle cx="165" cy="175" r="5" class="node-core-alt" filter="url(#softGlow)"/>
-      <circle cx="165" cy="175" r="5" class="node-halo-alt d3"/>
-      <circle cx="195" cy="235" r="3.5" class="node-core"/>
-
-      <circle cx="295" cy="70" r="3.5" class="node-core"/>
-      <circle cx="285" cy="145" r="4.5" class="node-core" filter="url(#softGlow)"/>
-      <circle cx="285" cy="145" r="4.5" class="node-halo d4"/>
-      <circle cx="305" cy="215" r="4" class="node-core-alt"/>
+    <!-- Figure: feedforward network -->
+    <g id="network">
+      <line x1="724" y1="111" x2="852" y2="96" class="edge"/>
+      <line x1="724" y1="111" x2="852" y2="120" class="edge"/>
+      <line x1="724" y1="111" x2="852" y2="144" class="edge"/>
+      <line x1="724" y1="111" x2="852" y2="168" class="edge"/>
+      <line x1="724" y1="111" x2="852" y2="192" class="edge"/>
+      <line x1="724" y1="111" x2="852" y2="216" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="96" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="120" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="144" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="168" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="192" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="216" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="96" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="120" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="144" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="168" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="192" class="edge"/>
+      <line x1="724" y1="171" x2="852" y2="216" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="96" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="120" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="144" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="168" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="192" class="edge"/>
+      <line x1="724" y1="201" x2="852" y2="216" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="96" x2="980" y2="216" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="120" x2="980" y2="216" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="144" x2="980" y2="216" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="168" x2="980" y2="216" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="192" x2="980" y2="216" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="96" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="120" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="144" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="168" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="192" class="edge"/>
+      <line x1="852" y1="216" x2="980" y2="216" class="edge"/>
+      <line x1="980" y1="96" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="96" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="96" x2="1100" y2="192" class="edge"/>
+      <line x1="980" y1="120" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="120" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="120" x2="1100" y2="192" class="edge"/>
+      <line x1="980" y1="144" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="144" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="144" x2="1100" y2="192" class="edge"/>
+      <line x1="980" y1="168" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="168" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="168" x2="1100" y2="192" class="edge"/>
+      <line x1="980" y1="192" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="192" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="192" x2="1100" y2="192" class="edge"/>
+      <line x1="980" y1="216" x2="1100" y2="120" class="edge"/>
+      <line x1="980" y1="216" x2="1100" y2="156" class="edge"/>
+      <line x1="980" y1="216" x2="1100" y2="192" class="edge"/>
+      <line x1="724" y1="141" x2="852" y2="96" pathLength="1" class="e-on" style="animation-delay:0.35s"/>
+      <line x1="724" y1="141" x2="852" y2="144" pathLength="1" class="e-on" style="animation-delay:0.41s"/>
+      <line x1="724" y1="141" x2="852" y2="168" pathLength="1" class="e-on" style="animation-delay:0.47s"/>
+      <line x1="724" y1="141" x2="852" y2="216" pathLength="1" class="e-on" style="animation-delay:0.53s"/>
+      <line x1="724" y1="171" x2="852" y2="96" pathLength="1" class="e-on" style="animation-delay:0.59s"/>
+      <line x1="724" y1="171" x2="852" y2="144" pathLength="1" class="e-on" style="animation-delay:0.65s"/>
+      <line x1="724" y1="171" x2="852" y2="168" pathLength="1" class="e-on" style="animation-delay:0.71s"/>
+      <line x1="724" y1="171" x2="852" y2="216" pathLength="1" class="e-on" style="animation-delay:0.77s"/>
+      <line x1="852" y1="96" x2="980" y2="120" pathLength="1" class="e-on" style="animation-delay:1.55s"/>
+      <line x1="852" y1="96" x2="980" y2="144" pathLength="1" class="e-on" style="animation-delay:1.61s"/>
+      <line x1="852" y1="96" x2="980" y2="192" pathLength="1" class="e-on" style="animation-delay:1.67s"/>
+      <line x1="852" y1="144" x2="980" y2="120" pathLength="1" class="e-on" style="animation-delay:1.73s"/>
+      <line x1="852" y1="144" x2="980" y2="144" pathLength="1" class="e-on" style="animation-delay:1.79s"/>
+      <line x1="852" y1="144" x2="980" y2="192" pathLength="1" class="e-on" style="animation-delay:1.85s"/>
+      <line x1="852" y1="168" x2="980" y2="120" pathLength="1" class="e-on" style="animation-delay:1.91s"/>
+      <line x1="852" y1="168" x2="980" y2="144" pathLength="1" class="e-on" style="animation-delay:1.97s"/>
+      <line x1="852" y1="168" x2="980" y2="192" pathLength="1" class="e-on" style="animation-delay:2.03s"/>
+      <line x1="852" y1="216" x2="980" y2="120" pathLength="1" class="e-on" style="animation-delay:2.09s"/>
+      <line x1="852" y1="216" x2="980" y2="144" pathLength="1" class="e-on" style="animation-delay:2.15s"/>
+      <line x1="852" y1="216" x2="980" y2="192" pathLength="1" class="e-on" style="animation-delay:2.21s"/>
+      <line x1="980" y1="120" x2="1100" y2="156" pathLength="1" class="e-on" style="animation-delay:2.75s"/>
+      <line x1="980" y1="144" x2="1100" y2="156" pathLength="1" class="e-on" style="animation-delay:2.81s"/>
+      <line x1="980" y1="192" x2="1100" y2="156" pathLength="1" class="e-on" style="animation-delay:2.87s"/>
+      <circle cx="724" cy="111" r="4" class="node"/>
+      <circle cx="724" cy="141" r="4" class="node"/>
+      <circle cx="724" cy="171" r="4" class="node"/>
+      <circle cx="724" cy="201" r="4" class="node"/>
+      <circle cx="724" cy="141" r="2.4" class="n-on" style="animation-delay:0s"/>
+      <circle cx="724" cy="141" r="4" class="n-ring" style="animation-delay:0s"/>
+      <circle cx="724" cy="171" r="2.4" class="n-on" style="animation-delay:0s"/>
+      <circle cx="724" cy="171" r="4" class="n-ring" style="animation-delay:0s"/>
+      <circle cx="852" cy="96" r="4" class="node"/>
+      <circle cx="852" cy="120" r="4" class="node"/>
+      <circle cx="852" cy="144" r="4" class="node"/>
+      <circle cx="852" cy="168" r="4" class="node"/>
+      <circle cx="852" cy="192" r="4" class="node"/>
+      <circle cx="852" cy="216" r="4" class="node"/>
+      <circle cx="852" cy="96" r="2.4" class="n-on" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="96" r="4" class="n-ring" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="144" r="2.4" class="n-on" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="144" r="4" class="n-ring" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="168" r="2.4" class="n-on" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="168" r="4" class="n-ring" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="216" r="2.4" class="n-on" style="animation-delay:1.2s"/>
+      <circle cx="852" cy="216" r="4" class="n-ring" style="animation-delay:1.2s"/>
+      <circle cx="980" cy="96" r="4" class="node"/>
+      <circle cx="980" cy="120" r="4" class="node"/>
+      <circle cx="980" cy="144" r="4" class="node"/>
+      <circle cx="980" cy="168" r="4" class="node"/>
+      <circle cx="980" cy="192" r="4" class="node"/>
+      <circle cx="980" cy="216" r="4" class="node"/>
+      <circle cx="980" cy="120" r="2.4" class="n-on" style="animation-delay:2.4s"/>
+      <circle cx="980" cy="120" r="4" class="n-ring" style="animation-delay:2.4s"/>
+      <circle cx="980" cy="144" r="2.4" class="n-on" style="animation-delay:2.4s"/>
+      <circle cx="980" cy="144" r="4" class="n-ring" style="animation-delay:2.4s"/>
+      <circle cx="980" cy="192" r="2.4" class="n-on" style="animation-delay:2.4s"/>
+      <circle cx="980" cy="192" r="4" class="n-ring" style="animation-delay:2.4s"/>
+      <circle cx="1100" cy="120" r="4" class="node"/>
+      <circle cx="1100" cy="156" r="4" class="node"/>
+      <circle cx="1100" cy="192" r="4" class="node"/>
+      <circle cx="1100" cy="156" r="2.4" class="n-on" style="animation-delay:3.6s"/>
+      <circle cx="1100" cy="156" r="4" class="n-ring" style="animation-delay:3.6s"/>
+      <text x="1112" y="159.5" class="mono readout" style="animation-delay:3.6s">0.973</text>
     </g>
 
-    <!-- RIGHT NEURAL NETWORK -->
-    <g id="neural-right">
-      <!-- Static Connections -->
-      <line x1="1135" y1="62" x2="1025" y2="95" class="edge-base"/>
-      <line x1="1135" y1="62" x2="1035" y2="175" class="edge-base"/>
-      <line x1="1145" y1="150" x2="1025" y2="95" class="edge-base"/>
-      <line x1="1145" y1="150" x2="1035" y2="175" class="edge-base"/>
-      <line x1="1145" y1="150" x2="1005" y2="235" class="edge-base"/>
-      <line x1="1112" y1="230" x2="1035" y2="175" class="edge-base"/>
-      <line x1="1112" y1="230" x2="1005" y2="235" class="edge-base"/>
+    <!-- Layer labels -->
+    <text x="724" y="250" text-anchor="middle" class="mono lbl">ENTRADA</text>
+    <text x="852" y="250" text-anchor="middle" class="mono lbl">OCULTA 1</text>
+    <text x="980" y="250" text-anchor="middle" class="mono lbl">OCULTA 2</text>
+    <text x="1100" y="250" text-anchor="middle" class="mono lbl">SAÍDA</text>
 
-      <line x1="1025" y1="95" x2="905" y2="70" class="edge-base"/>
-      <line x1="1025" y1="95" x2="915" y2="145" class="edge-base"/>
-      <line x1="1035" y1="175" x2="915" y2="145" class="edge-base"/>
-      <line x1="1035" y1="175" x2="895" y2="215" class="edge-base"/>
-      <line x1="1005" y1="235" x2="895" y2="215" class="edge-base"/>
-
-      <!-- Animated Signal Pulses -->
-      <path d="M 1135 62 L 1025 95 L 915 145" class="signal-2" filter="url(#softGlow)"/>
-      <path d="M 1145 150 L 1035 175 L 895 215" class="signal-1" filter="url(#softGlow)"/>
-      <path d="M 1112 230 L 1035 175 L 915 145" class="signal-3"/>
-      <path d="M 1145 150 L 1025 95 L 905 70" class="signal-1"/>
-
-      <!-- Nodes & Pulsing Halos -->
-      <circle cx="1135" cy="62" r="4" class="node-core"/>
-      <circle cx="1145" cy="150" r="4.5" class="node-core"/>
-      <circle cx="1145" cy="150" r="4.5" class="node-halo d2"/>
-      <circle cx="1112" cy="230" r="3.5" class="node-core-alt"/>
-
-      <circle cx="1025" cy="95" r="5" class="node-core" filter="url(#softGlow)"/>
-      <circle cx="1025" cy="95" r="5" class="node-halo d3"/>
-      <circle cx="1035" cy="175" r="5" class="node-core-alt" filter="url(#softGlow)"/>
-      <circle cx="1035" cy="175" r="5" class="node-halo-alt d1"/>
-      <circle cx="1005" cy="235" r="3.5" class="node-core"/>
-
-      <circle cx="905" cy="70" r="3.5" class="node-core"/>
-      <circle cx="915" cy="145" r="4.5" class="node-core" filter="url(#softGlow)"/>
-      <circle cx="915" cy="145" r="4.5" class="node-halo d4"/>
-      <circle cx="895" cy="215" r="4" class="node-core-alt"/>
-    </g>
-
-    <!-- CENTER CONTENT -->
-    <g id="center-content">
-      <!-- Eyebrow Pill -->
-      <rect x="356" y="46" width="488" height="30" rx="15" fill="#0F2540" fill-opacity="0.72" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
-      <circle cx="378" cy="61" r="4" fill="#34D399" class="status-dot"/>
-      <text x="610" y="65.5" text-anchor="middle" class="eyebrow-text">CIÊNCIA DE DADOS &amp; INTELIGÊNCIA ARTIFICIAL</text>
-
-      <!-- Main Name -->
-      <text x="600" y="156" text-anchor="middle" class="title-text" filter="url(#softGlow)">Caio Henrique</text>
-
-      <!-- Accent Gradient Divider -->
-      <rect x="490" y="176" width="220" height="3" rx="1.5" fill="url(#barGrad)" class="accent-bar"/>
-
-      <!-- Subtitle -->
-      <text x="600" y="216" text-anchor="middle" class="subtitle-text">
-        Visão Computacional <tspan class="sub-sep" dx="8" dy="0">•</tspan><tspan dx="8">IA Generativa &amp; LLMs</tspan> <tspan class="sub-sep" dx="8" dy="0">•</tspan><tspan dx="8">Automação Inteligente</tspan>
-      </text>
-    </g>
-
-    <!-- Crisp Outer Border -->
-    <rect x="0.75" y="0.75" width="1198.5" height="278.5" rx="15.5" ry="15.5" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+    <!-- Footer -->
+    <text x="48" y="296" class="mono meta">github.com/caiohenri99</text>
+    <text x="1152" y="296" text-anchor="end" class="mono meta">FIG. 01 — REDE NEURAL FEEDFORWARD · 4–6–6–3</text>
   </g>
 </svg>
