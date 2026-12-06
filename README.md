@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0077B5&height=200&section=header&text=Caio%20Henrique&fontSize=70&animation=fadeIn&fontAlignY=35" width="100%" />
+  <img src="./assets/header.svg" alt="Caio Henrique — Ciência de Dados & Inteligência Artificial" width="100%" />
 
-  <h3>Cientista de Dados & Inteligência Artificial</h3>
+  <br />
 
   <p>
     <a href="https://caiohenri99.github.io/Portfolio/">
